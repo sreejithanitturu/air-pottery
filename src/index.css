@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #49382f;
+  background: #faf6f0;
+}
+
+main {
+  width: min(900px, 92%);
+  margin: 32px auto;
+}
+
+header p {
+  margin: 0 0 4px;
+  color: #805944;
+}
+
+h1 {
+  margin: 0 0 18px;
+}
+
+.studio {
+  height: clamp(300px, 65vh, 580px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f3e9dc;
+}
+
+.studio canvas {
+  display: block;
+  touch-action: none;
+}
+
+.hint {
+  line-height: 1.5;
+}
+
+.wheel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 16px 0 20px;
+  padding: 16px;
+  border: 1px solid #dfcdbd;
+  border-radius: 14px;
+  background: #fffaf5;
+}
+
+button {
+  font: inherit;
+  color: #49382f;
+  background: #fffaf5;
+  border: 1px solid #bfa797;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f3e5d8;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #875037;
+  outline-offset: 3px;
+}
+
+.speed-control {
+  display: grid;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.speed-control input {
+  width: 100%;
+  accent-color: #9d5538;
+}
+
+.turn-controls {
+  display: flex;
+  gap: 8px;
+}
