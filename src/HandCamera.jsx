@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
 import readGesture from './readGesture'
 
-function sendGesture(gesture) {
-  window.dispatchEvent(new CustomEvent('pottery-hand', { detail: gesture }))
+function sendGesture(eventName, gesture) {
+  window.dispatchEvent(new CustomEvent(eventName, { detail: gesture }))
 }
 
-export default function HandCamera() {
+export default function HandCamera({ eventName = 'pottery-hand', shared = false }) {
   const videoRef = useRef(null)
   const [enabled, setEnabled] = useState(false)
   const [message, setMessage] = useState('Camera off. Trackpad controls are ready.')
@@ -48,12 +48,12 @@ export default function HandCamera() {
             visible = true
             if (!pinching) armed = true
 
-            if (armed) sendGesture(gesture)
+            if (armed) sendGesture(eventName, gesture)
             setMessage(!armed ? 'Open your fingers to begin.'
-              : pinching ? 'Holding clay · move sideways'
-              : 'Hand visible · pinch to grab')
+              : pinching ? (shared ? 'Painting · move your fingertip' : 'Holding clay · move sideways')
+              : (shared ? 'Hand visible · pinch to paint' : 'Hand visible · pinch to grab'))
           } else {
-            if (visible) sendGesture(null)
+            if (visible) sendGesture(eventName, null)
             visible = false
             pinching = false
             armed = false
@@ -106,9 +106,9 @@ export default function HandCamera() {
       stream?.getTracks().forEach(track => track.stop())
       video.srcObject = null
       tracker?.close()
-      sendGesture(null)
+      sendGesture(eventName, null)
     }
-  }, [enabled])
+  }, [enabled, eventName, shared])
 
   return (
     <section>
@@ -116,7 +116,7 @@ export default function HandCamera() {
         if (enabled) setMessage('Camera off. Trackpad controls are ready.')
         setEnabled(!enabled)
       }}>
-        {enabled ? 'Turn camera off' : 'Enable hand controls'}
+        {enabled ? 'Turn camera off' : (shared ? 'Enable shared brush camera' : 'Enable hand controls')}
       </button>
       <p role="status">{message}</p>
       <video

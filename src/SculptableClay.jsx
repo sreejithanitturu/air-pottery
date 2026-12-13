@@ -1,3 +1,4 @@
+import ClayPaint from './ClayPaint'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Plane, Vector3 } from 'three'
 import {
@@ -9,8 +10,22 @@ import {
   reshape,
 } from './clayShape'
 
-export default function SculptableClay() {
-  const [radii, setRadii] = useState(() => Array(BAND_COUNT).fill(START_RADIUS))
+import { BaseDisc } from './PotBase.jsx'
+
+export default function SculptableClay({
+  mode, colour, size, undoRef, onHistoryChange, initialPiece, shapeRef, paintRef,
+  gestureEvent = 'pottery-hand', locked = false,
+}) {
+  const clayMesh = useRef(null)
+  const painting = mode === 'paint'
+  const [radii, setRadii] = useState(() =>
+    initialPiece ? [...initialPiece.radii] : Array(BAND_COUNT).fill(START_RADIUS)
+  )
+
+  useEffect(() => {
+    shapeRef.current = () => [...radii]
+    return () => { shapeRef.current = null }
+  }, [radii, shapeRef])
   const [selected, setSelected] = useState(null)
   const drag = useRef(null)
 
@@ -20,6 +35,11 @@ export default function SculptableClay() {
   const handPosition = useRef(null)
 
   useEffect(() => {
+    if (painting) {
+      handGrab.current = null
+      handPosition.current = null
+      return
+    }
     function onHand(event) {
       const gesture = event.detail
 
@@ -41,7 +61,7 @@ export default function SculptableClay() {
       const fraction = Math.max(0, Math.min(1, (0.8 - y) / 0.6))
       const band = Math.round(fraction * (BAND_COUNT - 1))
 
-      if (!gesture.pinching) {
+      if (locked || !gesture.pinching) {
         handGrab.current = null
         setSelected(band)
         return
@@ -63,11 +83,12 @@ export default function SculptableClay() {
       setRadii(reshape(grab.radii, grab.band, change))
     }
 
-    window.addEventListener('pottery-hand', onHand)
-    return () => window.removeEventListener('pottery-hand', onHand)
-  }, [radii])
+    window.addEventListener(gestureEvent, onHand)
+    return () => window.removeEventListener(gestureEvent, onHand)
+  }, [radii, painting, gestureEvent, locked])
 
   function startDrag(event) {
+    if (painting || locked) return
     if (handGrab.current) return
     if (event.button !== 0 || drag.current) return
     event.stopPropagation()
@@ -88,6 +109,7 @@ export default function SculptableClay() {
   }
 
   function movePointer(event) {
+    if (painting) return
     event.stopPropagation()
     const grab = drag.current
 
@@ -118,6 +140,7 @@ export default function SculptableClay() {
   return (
     <group>
       <mesh
+        ref={clayMesh}
         onPointerDown={startDrag}
         onPointerMove={movePointer}
         onPointerOut={() => {
@@ -131,10 +154,13 @@ export default function SculptableClay() {
         }}
       >
         <latheGeometry args={[profile, 96]} />
-        <meshStandardMaterial color="#bd704e" roughness={0.88} />
+        <BaseDisc radius={radii[0]} signatures={initialPiece?.signatures} />
+        <ClayPaint clay={clayMesh} active={painting} colour={colour} size={size}
+          undoRef={undoRef} onHistoryChange={onHistoryChange}
+          initialImage={initialPiece?.image} paintRef={paintRef} />
       </mesh>
 
-      {selected !== null && (
+      {!painting && selected !== null && (
         <mesh
           position={[0, bandHeight(selected), 0]}
           rotation={[Math.PI / 2, 0, 0]}

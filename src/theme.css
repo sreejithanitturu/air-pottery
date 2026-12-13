@@ -1,0 +1,97 @@
+:root {
+  --teal: #0F3040;
+  --slate: #464858;
+  --terracotta: #A56F63;
+  --peach: #D99B7F;
+  --reading: #f7e8df;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--teal);
+  color: var(--reading);
+}
+
+h1, h2, h3,
+header p,
+.pottery-home header p {
+  color: var(--peach);
+}
+
+.mode-card,
+.wheel-controls,
+.outline-figure {
+  color: var(--reading);
+  background: var(--slate);
+  border-color: var(--terracotta);
+}
+
+.studio {
+  background: var(--slate);
+  box-shadow: 0 0 0 1px var(--terracotta);
+}
+
+button,
+.mode-card button {
+  color: var(--teal);
+  background: var(--peach);
+  border: 1px solid var(--peach);
+  font-weight: 650;
+}
+
+button:hover:not(:disabled),
+.mode-card button:hover:not(:disabled) {
+  color: var(--peach);
+  background: var(--teal);
+  border-color: var(--peach);
+}
+
+button:disabled {
+  color: var(--reading);
+  background: var(--slate);
+  border-color: var(--terracotta);
+  opacity: 0.65;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--peach);
+  outline-offset: 3px;
+}
+
+input:not([type]),
+input[type="text"],
+select {
+  background: var(--teal);
+  color: var(--reading);
+  border: 1px solid var(--terracotta);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font: inherit;
+}
+
+input::placeholder {
+  color: var(--peach);
+}
+
+.speed-control input,
+input[type="range"] {
+  accent-color: var(--peach);
+}
+
+.round-clock {
+  color: var(--teal);
+  background: var(--peach);
+  border: 2px solid var(--teal);
+}
+
+.outline-figure svg {
+  background: var(--peach);
+  border-radius: 8px;
+}
+
+.outline-figure figcaption {
+  margin-top: 8px;
+}
