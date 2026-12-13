@@ -2,7 +2,7 @@ export default function HomeScreen({ onChoose }) {
   return (
     <section className="pottery-home" aria-labelledby="home-title">
       <header>
-        <h1 id="home-title">Air Pottery 🏺</h1>
+        <h1 id="home-title">Gama Studio 🏺</h1>
         <p>Shape clay with your hands, right in your browser.</p>
       </header>
 
