@@ -2,6 +2,8 @@
 
 **Your friend can see the target vase. You can only hear their clues. Can you sculpt it in 60 seconds?**
 
+[**Play Gama Studio 🏺**](https://gama-studio-sreejitha.onrender.com/)
+
 Gama Studio is a browser-based pottery studio and two-player game built by **[Sreejitha Nitturu (@sreejithanitturu)](https://github.com/sreejithanitturu)**. Shape spinning clay with a webcam pinch or a trackpad, paint directly onto the surface, and save pieces you can reopen and rotate.
 
 ## Solo Studio
