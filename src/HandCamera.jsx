@@ -111,7 +111,7 @@ export default function HandCamera({ eventName = 'pottery-hand', shared = false 
   }, [enabled, eventName, shared])
 
   return (
-    <section>
+    <section className="camera-panel">
       <button onClick={() => {
         if (enabled) setMessage('Camera off. Trackpad controls are ready.')
         setEnabled(!enabled)

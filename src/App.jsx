@@ -64,7 +64,7 @@ export default function App() {
       <section hidden={!showWheel}>
       <header>
         <p>Solo Studio</p>
-        <h1>Gama Studio 🏺</h1>
+        <h1>Gama Studio</h1>
       </header>
 
       <section className="studio" aria-label="Interactive pottery wheel">

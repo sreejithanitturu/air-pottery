@@ -20,12 +20,12 @@ function Wheel({ children, rpm, paused, turnDegrees }) {
 
       <mesh position={[0, -0.1, 0]}>
         <cylinderGeometry args={[1.45, 1.45, 0.2, 96]} />
-        <meshStandardMaterial color="#0F3040" />
+        <meshStandardMaterial color="#454730" />
       </mesh>
 
       <mesh position={[1.28, 0.01, 0]}>
         <boxGeometry args={[0.2, 0.015, 0.045]} />
-        <meshStandardMaterial color="#D99B7F" />
+        <meshStandardMaterial color="#d1ae83" />
       </mesh>
     </group>
   )
@@ -42,7 +42,7 @@ export default function PotteryWheel({
       camera={{ position: [0, 2.8, 5.5], fov: 38 }}
       onCreated={({ camera }) => camera.lookAt(0, 0.85, 0)}
     >
-      <color attach="background" args={['#464858']} />
+      <color attach="background" args={['#d8cfb7']} />
       <ambientLight intensity={1.3} />
       <directionalLight position={[3, 5, 4]} intensity={2.3} />
 

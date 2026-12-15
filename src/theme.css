@@ -1,97 +1,83 @@
 :root {
-  --teal: #0F3040;
-  --slate: #464858;
-  --terracotta: #A56F63;
-  --peach: #D99B7F;
-  --reading: #f7e8df;
-  color-scheme: dark;
+  --olive: #363827;
+  --cream: #eee3c9;
+  --terracotta: #975032;
+  --ink: #363827;
+  color-scheme: light;
 }
+body { background: var(--olive); color: var(--cream); font-family: 'Trebuchet MS', Arial, sans-serif; }
+main { width: min(1240px, 92%); margin: 0 auto 40px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+header p { color: inherit; }
+button { background: var(--terracotta); color: #fff3dc; border: 1px solid transparent; border-radius: 999px; padding: 12px 22px; font-weight: 600; transition: background .18s, transform .18s; }
+button:hover:not(:disabled) { background: #7b3f28; transform: translateY(-2px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ca8760; outline-offset: 5px; }
+input:not([type]), input[type="text"], select { max-width: 100%; background: #fff7e7; color: var(--ink); border: 1px solid #9b947b; border-radius: 10px; padding: 9px 12px; font: inherit; }
+input[type="range"] { accent-color: var(--terracotta); }
+.wheel-controls, .outline-figure { background: var(--cream); color: var(--ink); border: 0; border-radius: 22px; padding: 22px; }
+.studio { background: #d8cfb7; border-radius: 28px; border: 1px solid #c4b99e; }
+.studio-nav { padding: 26px 0 10px; }
+.studio-nav button { background: var(--cream); color: var(--ink); }
+.studio-nav button:hover { background: #d8cfb7; }
+.round-clock { background: var(--cream); color: var(--ink); border: 2px solid var(--terracotta); }
+.outline-figure svg { background: #ddd1b6; border-radius: 14px; }
+.camera-panel { border: 1px solid #75765a; padding: 20px; border-radius: 22px; margin: 20px 0; }
+.camera-panel p { font-size: .9rem; line-height: 1.5; }
+.pottery-home { padding: 0; }
+.home-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; }
+.wordmark { color: var(--cream); text-decoration: none; font: bold 38px/.8 Georgia, serif; letter-spacing: -3px; }
+.wordmark span { display: block; font: 9px/1.8 'Trebuchet MS', sans-serif; letter-spacing: 5px; text-align: center; padding-top: 7px; }
+.nav-note { font: italic 16px Georgia, serif; }
+.nav-cta { border: 1px solid #8b8a6d; background: transparent; font-size: 12px; }
+.home-grid { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: 20px; }
+.hero-panel, .vase-panel, .studio-stamp, .mode-card, .ritual-panel { border-radius: 30px; overflow: hidden; }
+.pottery-home .hero-panel { background: var(--cream); color: var(--ink); padding: 40px; margin: 0; }
+.eyebrow, .panel-caption, .vase-number, .hero-footnote { font-size: 9px; letter-spacing: 1.5px; font-weight: 700; line-height: 1.7; }
+.pottery-home h1 { font-size: clamp(48px, 5.5vw, 76px); line-height: .98; letter-spacing: -3px; margin: 27px 0 22px; }
+.pottery-home h1 em { color: var(--terracotta); font-weight: 400; }
+.pottery-home .hero-copy { font-size: 14px; line-height: 1.7; max-width: 300px; margin-bottom: 24px; }
+.hero-panel button { font-size: 13px; }
+.hero-footnote { display: block; margin-top: 22px; font-size: 8px; }
+.vase-panel { background: #bdb89a; color: var(--olive); position: relative; display: flex; align-items: center; flex-direction: column; justify-content: space-between; padding: 30px 18px; background-image: radial-gradient(ellipse at 30% 25%, #e3dac0, transparent 75%); }
+.panel-caption { text-align: center; font-size: 8px; }
+.vase-display { position: relative; width: 100%; padding: 0 25px; }
+.hero-vase { display: block; width: 100%; color: var(--terracotta); position: relative; z-index: 1; filter: drop-shadow(12px 16px 6px #53513e44); transform: rotate(-5deg); }
+.vase-plinth { position: absolute; bottom: -10px; left: 8%; right: 8%; height: 46px; border-radius: 50%; background: #999679; box-shadow: 0 20px 0 #a5a184; }
+.handwritten { font: italic 25px Georgia, serif; transform: rotate(-7deg); margin: 28px 0 14px; }
+.vase-number { font-size: 8px; }
+.studio-stamp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 25px; padding: 25px 15px; background: var(--terracotta); color: var(--cream); }
+.studio-stamp > span { font-size: 8px; letter-spacing: 1.5px; text-align: center; }
+.stamp-outline { border: 3px solid currentColor; border-radius: 43% 43% 46% 46%; padding: 30px 20px; text-align: center; transform: rotate(-8deg); }
+.stamp-outline span { display: block; font: italic 14px Georgia, serif; }
+.stamp-outline strong { display: block; font: bold 37px/.95 Georgia, serif; letter-spacing: -2px; padding: 10px 0; }
+.mode-card { padding: 28px 32px; border: 0; color: var(--ink); }
+.solo-card { background: #d4d0b5; }
+.friends-card { background: var(--cream); }
+.card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 65px; gap: 12px; }
+.card-top .eyebrow { font-size: 8px; max-width: 180px; }
+.card-vase { width: 44px; height: 57px; color: var(--terracotta); }
+.vase-pair { display: flex; }
+.vase-pair .card-vase:first-child { transform: rotate(-12deg); }
+.vase-pair .card-vase:last-child { transform: rotate(12deg); color: var(--olive); }
+.mode-card h2 { font-size: 34px; letter-spacing: -1px; margin-top: 13px; }
+.mode-card p { font-size: 14px; line-height: 1.7; margin: 14px 0 23px; }
+.mode-card button { width: 100%; display: flex; justify-content: space-between; background: transparent; color: var(--ink); border: 1px solid #99947b; border-radius: 999px; font-size: 12px; }
+.mode-card button:hover { background: var(--olive); color: var(--cream); }
+.ritual-panel { background: #4a4c35; padding: 30px; }
+.ritual-panel p { font: 42px/1.1 Georgia, serif; margin: 20px 0; }
+.ritual-panel p em { color: #dbac87; }
+.ritual-panel > span:last-child { font-size: 11px; line-height: 1.7; }
+.home-footer { display: flex; justify-content: space-between; gap: 15px; padding: 25px 0; font-size: 8px; letter-spacing: 1.5px; }
+.home-footer span:nth-child(2) { font: italic 14px Georgia, serif; letter-spacing: 0; }
+@media (max-width: 960px) { .home-grid { grid-template-columns: 1fr 1fr; } .studio-stamp { display: none; } .ritual-panel { grid-column: 1 / -1; } .ritual-panel p { font-size: 32px; } .ritual-panel p br { display: none; } .ritual-panel p { word-spacing: 12px; } }
+@media (max-width: 600px) { main { width: 92%; } .home-nav { padding: 22px 0; } .nav-note { display: none; } .home-grid { grid-template-columns: 1fr; gap: 16px; } .pottery-home .hero-panel { padding: 32px; } .pottery-home h1 { font-size: 64px; } .vase-panel { min-height: 370px; } .vase-display { max-width: 250px; } .mode-card { padding: 26px; } .home-footer span:last-child { display: none; } .wheel-controls { padding: 16px; gap: 15px; } .turn-controls { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } button:hover:not(:disabled) { transform: none; } }
 
-body {
-  background: var(--teal);
-  color: var(--reading);
-}
-
-h1, h2, h3,
-header p,
-.pottery-home header p {
-  color: var(--peach);
-}
-
-.mode-card,
-.wheel-controls,
-.outline-figure {
-  color: var(--reading);
-  background: var(--slate);
-  border-color: var(--terracotta);
-}
-
-.studio {
-  background: var(--slate);
-  box-shadow: 0 0 0 1px var(--terracotta);
-}
-
-button,
-.mode-card button {
-  color: var(--teal);
-  background: var(--peach);
-  border: 1px solid var(--peach);
-  font-weight: 650;
-}
-
-button:hover:not(:disabled),
-.mode-card button:hover:not(:disabled) {
-  color: var(--peach);
-  background: var(--teal);
-  border-color: var(--peach);
-}
-
-button:disabled {
-  color: var(--reading);
-  background: var(--slate);
-  border-color: var(--terracotta);
-  opacity: 0.65;
-  cursor: default;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--peach);
-  outline-offset: 3px;
-}
-
-input:not([type]),
-input[type="text"],
-select {
-  background: var(--teal);
-  color: var(--reading);
-  border: 1px solid var(--terracotta);
-  border-radius: 7px;
-  padding: 7px 9px;
-  font: inherit;
-}
-
-input::placeholder {
-  color: var(--peach);
-}
-
-.speed-control input,
-input[type="range"] {
-  accent-color: var(--peach);
-}
-
-.round-clock {
-  color: var(--teal);
-  background: var(--peach);
-  border: 2px solid var(--teal);
-}
-
-.outline-figure svg {
-  background: var(--peach);
-  border-radius: 8px;
-}
-
-.outline-figure figcaption {
-  margin-top: 8px;
+@media (max-width: 600px) {
+  .home-footer { flex-wrap: wrap; }
+  .home-footer span:last-child {
+    display: block;
+    width: 100%;
+  }
 }
